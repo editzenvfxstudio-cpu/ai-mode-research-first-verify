@@ -19,13 +19,14 @@ Online search finds **candidates** — local testing proves **truth**. Never tru
 1. **Google AI Mode Research (ONLY — Even for "go online" / "find out"):**
    - Run **ALL** online research — including quick **"go online"**, **"find out"**, **"search online"**, and **"check the web"** requests — through **Google AI Mode in Brave** via `brave-devtools` MCP (`--browserUrl=http://127.0.0.1:9223`, using a dedicated persistent Brave profile signed into Google):
      - **Auto-recovery if `127.0.0.1:9223` refuses connection:** restart your Brave remote-debugging launcher (for example, on macOS if configured as a LaunchAgent: `launchctl kickstart -k "gui/$(id -u)/<your-brave-agent-label>"`), wait ~3s until `http://127.0.0.1:9223/json/version` responds, then retry.
-     - Open a **normal signed-in background tab**: `new_page(url="https://www.google.com/search?udm=50&authuser=0&arv=5&q=<encoded>", background=true)`.
-     - **Do NOT use `"Temporary thread"`** (`veil.goog` iframe hides/locks `Neon` and `Carbon` — only disabled `Hydrogen` appears) and **do NOT use `--isolated`** (blank temp profile logs you out of Google).
-     - **Model selection (choose automatically by task):**
-       - **`Neon • Deeper analysis` (`arv=5`) — Default:** faster and honest when official docs omit exact numeric bounds.
-       - **`Carbon • Most complex work` (`arv=4`) — Second-opinion discovery net:** use only when you need wider ecosystem/feature leads (always double-check its exact numeric claims locally, as it can mix bounds across related apps or versions).
+     - Open a **normal signed-in background tab**: `new_page(url="https://www.google.com/search?udm=50&authuser=0&arv=4&q=<encoded>", background=true)`.
+     - **Do NOT use `"Temporary thread"`** (`veil.goog` iframe hides/locks `Carbon` and `Neon` — only disabled `Hydrogen` appears) and **do NOT use `--isolated`** (blank temp profile logs you out of Google).
+     - **Model selection:**
+       - **`Carbon • Most complex work` (`arv=4`) — Default:** deeper multi-angle reasoning and wider ecosystem/site coverage. *Caveat:* can occasionally mix bounds across related apps or versions — **always verify exact numeric bounds/specs locally**.
+       - **`Neon • Deeper analysis` (`arv=5`) — Fast cross-check / fallback:** faster and refuses to fabricate missing specs when official docs omit exact bounds.
      - Structure prompts to cover **2–3 angles** (official docs/version changes, real community fixes/gotchas, and failure modes for your exact edge case).
      - **Do NOT use generic `search_web` in place of AI Mode.** Only use `search_web` to (a) cross-check a specific number/citation AI Mode returned, or (b) fall back if your Brave debug instance on `127.0.0.1:9223` is unreachable/signed out (and say so explicitly).
+     - **Lean token extraction (save ~50%+ input tokens):** Do **NOT** read the full raw `wait_for` / `take_snapshot` accessibility dump (sidebar history, `uid=` tree, header/footer — measured **49.1% wasted tokens** on a real AI Mode run). After `wait_for` confirms `"AI Mode response is ready"`, extract **only** the reply text via `evaluate_script` on `pageId` (or strip everything outside `"AI Mode reply for" .. "Try without personalization"` when reading a saved snapshot file).
      - Close temporary research tabs cleanly with `close_page` when done.
 
 2. **Collect 2–3 Competing Candidates (Not One Dogmatic Guess):**
