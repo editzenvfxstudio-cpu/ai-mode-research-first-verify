@@ -1,4 +1,4 @@
-# research-first-verify
+# ai-mode-research-first-verify
 
 An agent skill for **Google AI Mode research in Brave** paired with mandatory **local verification** before giving advice.
 
@@ -59,15 +59,23 @@ Copy `SKILL.md` into your global skills directory:
 
 ```bash
 mkdir -p ~/.gemini/config/skills/research-first-verify
-curl -fsSL https://raw.githubusercontent.com/editzenvfxstudio-cpu/research-first-verify/main/SKILL.md \
+curl -fsSL https://raw.githubusercontent.com/editzenvfxstudio-cpu/ai-mode-research-first-verify/main/SKILL.md \
   -o ~/.gemini/config/skills/research-first-verify/SKILL.md
 ```
 
 Or clone the repo into your skills folder:
 
 ```bash
-git clone https://github.com/editzenvfxstudio-cpu/research-first-verify.git \
+git clone https://github.com/editzenvfxstudio-cpu/ai-mode-research-first-verify.git \
   ~/.gemini/config/skills/research-first-verify
+```
+
+## Optional: Set as Global Rule
+
+To make your agent always use this skill for any online lookup, add this line to `~/.gemini/GEMINI.md`:
+
+```markdown
+- **Web Research:** For any online lookup, activate `research-first-verify` (`~/.gemini/config/skills/research-first-verify/SKILL.md` — Google AI Mode in Brave on `127.0.0.1:9223`, `Neon` default).
 ```
 
 ## Notes
