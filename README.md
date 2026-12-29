@@ -8,11 +8,12 @@ An agent skill for **Google AI Mode research in Brave** paired with mandatory **
 
 1. **Routes online research through Google AI Mode in Brave** (`udm=50`, `brave-devtools` / Chrome DevTools MCP on `127.0.0.1:9223`) using a dedicated persistent signed-in profile.
 2. **Picks the right AI Mode model automatically:**
-   - `Neon • Deeper analysis` (`arv=5`) — default for focused, honest bounds.
-   - `Carbon • Most complex work` (`arv=4`) — optional second opinion for broader discovery.
-3. **Collects 2–3 competing candidates** instead of stopping at one snippet.
-4. **Requires local verification** against real workspace files, live UI, or media before recommending anything (or explicitly labels untestable items `UNTESTED`).
-5. **Reports both winners and failures** with concrete evidence.
+   - `Carbon • Most complex work` (`arv=4`) — default for deeper multi-angle reasoning and wider ecosystem coverage (verify exact numeric bounds locally).
+   - `Neon • Deeper analysis` (`arv=5`) — fast cross-check / fallback.
+3. **Uses lean token extraction** (reads only the reply text via `evaluate_script` instead of the full accessibility snapshot, saving ~50% input tokens).
+4. **Collects 2–3 competing candidates** instead of stopping at one snippet.
+5. **Requires local verification** against real workspace files, live UI, or media before recommending anything (or explicitly labels untestable items `UNTESTED`).
+6. **Reports both winners and failures** with concrete evidence.
 
 ## Prerequisites
 
@@ -75,7 +76,7 @@ git clone https://github.com/editzenvfxstudio-cpu/ai-mode-research-first-verify.
 To make your agent always use this skill for any online lookup, add this line to `~/.gemini/GEMINI.md`:
 
 ```markdown
-- **Web Research:** For any online lookup, activate `research-first-verify` (`~/.gemini/config/skills/research-first-verify/SKILL.md` — Google AI Mode in Brave on `127.0.0.1:9223`, `Neon` default).
+- **Web Research:** For any online lookup, activate `research-first-verify` (`~/.gemini/config/skills/research-first-verify/SKILL.md` — Google AI Mode in Brave on `127.0.0.1:9223`, **`Carbon` `arv=4` default**; verify exact numeric bounds locally, `Neon` `arv=5` fast fallback).
 ```
 
 ## Notes
